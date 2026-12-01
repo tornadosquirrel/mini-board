@@ -1,26 +1,33 @@
 import { Router } from "express";
+import { posts } from "../db.js";
 
 const router = Router();
 
-const posts = [];
+posts.map(post => post._id.toString())
 
 router.route("/")
-  .get((req, res) => {
-    res.json(posts);
+  .get(async (req, res) => {
+    const data = await posts.find().toArray();
+
+    const converted = data.map(post => ({
+      id: post._id.toString(),
+      ...post
+    }));
+
+    res.json(converted);
   })
 
-  .post((req, res) => {
+  .post(async (req, res) => {
     const { title, content } = req.body;
-    const id = crypto.randomUUID();
 
-    const newPost = { id, title, content };
+    const newPost = { title, content };
 
-    posts.push(newPost);
-    res.status(201).json(newPost);
+    const data = await posts.insertOne(newPost);
+    res.status(201).json(data);
   });
 
 router.route("/:id")
-  .delete((req, res) => {
+  .delete(async (req, res) => {
     const id = req.params.id;
     const index = posts.findIndex(post => post.id === id);
 
