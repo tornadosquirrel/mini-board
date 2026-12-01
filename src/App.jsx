@@ -1,5 +1,6 @@
 import "./App.css";
 import { useState, useEffect } from "react";
+import * as api from "./api/posts.js";
 import PostCard from "./components/PostCard.jsx";
 
 function App() {
@@ -13,15 +14,7 @@ function App() {
       content: (content.trim() === "" ? "꾸에엑" : content)
     };
 
-    const response = await fetch("http://localhost:3000/posts", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(newPost)
-    });
-
-    const data = await response.json()
+    const data = await api.createPost(newPost);
 
     setPosts(prev => [...prev, data]);
     setTitle("");
@@ -34,15 +27,9 @@ function App() {
       content: (content.trim() === "" ? prevContent : content)
     };
 
-    const response = await fetch(`http://localhost:3000/posts/${id}`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(edited)
-    });
+    const success = await api.updatePost(id, edited);
 
-    if (response.ok) {
+    if (success) {
       setPosts(prev =>
         prev.map(post =>
           post.id === id ? { id, ...edited } : post
@@ -54,18 +41,15 @@ function App() {
   }
 
   async function deletePost(id) {
-    const response = await fetch(`http://localhost:3000/posts/${id}`, {
-      method: "DELETE"
-    });
+    const success = await api.removePost(id);
 
-    if (response.ok) {
+    if (success) {
       setPosts(prev => prev.filter(post => post.id !== id));
     }
   }
 
   async function loadPosts() {
-    const response = await fetch("http://localhost:3000/posts");
-    const data = await response.json();
+    const data = await api.getPosts();
 
     setPosts(data);
   }
