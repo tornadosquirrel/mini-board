@@ -1,17 +1,17 @@
 import { Router } from "express";
-import { posts } from "../db.js";
+import { ObjectId } from "mongodb";
+import "../db.js";
+import Post from "../models/Post.js";
 
 const router = Router();
-
-posts.map(post => post._id.toString())
 
 router.route("/")
   .get(async (req, res) => {
     const data = await posts.find().toArray();
 
-    const converted = data.map(post => ({
-      id: post._id.toString(),
-      ...post
+    const converted = data.map(({ _id, ...rest }) => ({
+      id: _id.toString(),
+      ...rest
     }));
 
     res.json(converted);
@@ -22,34 +22,39 @@ router.route("/")
 
     const newPost = { title, content };
 
-    const data = await posts.insertOne(newPost);
-    res.status(201).json(data);
+    await posts.insertOne(newPost);
+
+    const { _id, ...rest } = newPost;
+
+    res.status(201).json({
+      id: _id.toString(),
+      ...rest
+    });
   });
 
 router.route("/:id")
   .delete(async (req, res) => {
-    const id = req.params.id;
-    const index = posts.findIndex(post => post.id === id);
+    const id = new ObjectId(req.params.id);
+    const del = await posts.deleteOne({ _id: id });
 
-    if (index === -1) {
+    if (del.deletedCount === 0) {
       res.status(404).json({ error: "게시글을 찾을 수 없습니다." });
     }
     else {
-      posts.splice(index, 1);
       res.sendStatus(204);
     }
   })
 
-  .put((req, res) => {
-    const id = req.params.id;
+  .put(async (req, res) => {
+    const id = new ObjectId(req.params.id);
     const { title, content } = req.body;
-    const index = posts.findIndex(post => post.id === id);
 
-    if (index === -1) {
+    const upd = await posts.updateOne({ _id: id }, { $set: { title: title, content: content } })
+
+    if (upd.matchedCount === 0) {
       res.status(404).json({ error: "게시글을 찾을 수 없습니다." });
     }
     else {
-      posts.splice(index, 1, { ...posts[index], title, content });
       res.sendStatus(204);
     }
   });

@@ -1,12 +1,8 @@
 import "dotenv/config";
-import { MongoClient, ObjectId } from "mongodb";
+import mongoose from "mongoose";
 
-const client = new MongoClient(process.env.MONGODB_URI); //비밀번호 변경함
-
-await client.connect();
+await mongoose.connect(process.env.MONGODB_URI, {
+  dbName: "mini-board"
+});
 
 console.log("MongoDB 연결 성공!");
-
-const db = client.db("mini-board");
-
-export const posts = db.collection("posts");
