@@ -17,11 +17,18 @@ router.route("/")
   })
 
   .post(async (req, res) => {
-    const { title, content } = req.body;
+    try {
+      const { title, content } = req.body;
 
-    const newPost = await Post.create({ title, content });
+      const newPost = await Post.create({ title, content });
 
-    res.status(201).json(newPost);
+      res.status(201).json(newPost);
+    }
+    catch (errer) {
+      console.error(error);
+
+      res.status(500).json({ error: "흠 못했습니다." });
+    }
   });
 
 router.route("/:id")
