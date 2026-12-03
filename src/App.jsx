@@ -10,8 +10,8 @@ function App() {
 
   async function postpost() {
     const newPost = {
-      title: (title.trim() === "" ? "제목 없음" : title),
-      content: (content.trim() === "" ? "꾸에엑" : content)
+      title: title,
+      content: content
     };
 
     const data = await api.createPost(newPost);

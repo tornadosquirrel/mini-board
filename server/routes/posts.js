@@ -11,7 +11,6 @@ router.route("/")
     }
     catch (error) {
       console.error(error);
-
       res.status(500).json({ error: "게시글을 불러오지 못했습니다." });
     }
   })
@@ -24,39 +23,63 @@ router.route("/")
 
       res.status(201).json(newPost);
     }
-    catch (errer) {
-      console.error(error);
-
-      res.status(500).json({ error: "흠 못했습니다." });
+    catch (error) {
+      if (error.name === "ValidationError") {
+        res.status(400).json({ error: "제목을 작성해 주세요." })
+      }
+      else if (error.name === "CastError") {
+        res.status(400).json({ error: "Id 조회 실패" })
+      }
+      else {
+        console.error(error);
+        res.status(500).json({ error: "문제가 발생했습니다." });
+      }
     }
   });
 
 router.route("/:id")
   .delete(async (req, res) => {
-    const del = await Post.findByIdAndDelete(req.params.id);
+    try {
+      const del = await Post.findByIdAndDelete(req.params.id);
 
-    if (!del) {
-      res.status(404).json({ error: "게시글을 찾을 수 없습니다." });
+      if (!del) {
+        res.status(404).json({ error: "게시글을 찾을 수 없습니다." });
+      }
+      else {
+        res.sendStatus(204);
+      }
     }
-    else {
-      res.sendStatus(204);
+    catch (error) {
+      if (error.name === "CastError") {
+        res.status(400).json({ error: "Id 조회 실패" })
+      }
+      else {
+        console.error(error);
+        res.status(500).json({ error: "문제가 발생했습니다." })
+      }
     }
   })
 
   .put(async (req, res) => {
-    const { title, content } = req.body;
+    try {
+      const { title, content } = req.body;
 
-    const upd = await Post.findByIdAndUpdate(
-      req.params.id,
-      { title, content },
-      { runValidators: true }
-    );
+      const upd = await Post.findByIdAndUpdate(
+        req.params.id,
+        { title, content },
+        { runValidators: true }
+      );
 
-    if (!upd) {
-      res.status(404).json({ error: "게시글을 찾을 수 없습니다." });
+      if (!upd) {
+        res.status(404).json({ error: "게시글을 찾을 수 없습니다." });
+      }
+      else {
+        res.sendStatus(204);
+      }
     }
-    else {
-      res.sendStatus(204);
+    catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "문제가 발생했습니다." });
     }
   });
 
