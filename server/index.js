@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import postsRouter from "./routes/posts.js";
+import "./db.js";
 
 const app = express();
 
