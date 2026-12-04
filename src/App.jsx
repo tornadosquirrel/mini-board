@@ -14,11 +14,15 @@ function App() {
       content: content
     };
 
-    const data = await api.createPost(newPost);
-
-    setPosts(prev => [...prev, data]);
-    setTitle("");
-    setContent("")
+    try {
+      const data = await api.createPost(newPost);
+      setPosts(prev => [...prev, data]);
+      setTitle("");
+      setContent("");
+    }
+    catch (error) {
+      setPosts(prev => [...prev, { id: "초에러", title: error.name, content: error.message }]);
+    }
   }
 
   async function editPost(id, prevTitle, prevContent) {
