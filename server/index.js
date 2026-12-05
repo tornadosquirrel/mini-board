@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import postsRouter from "./routes/posts.js";
+import errorHandler from "./middleware/errorHandler.js"
 import "./db.js";
 
 const app = express();
@@ -14,6 +15,8 @@ app.use(cors({
 app.use(express.json());
 
 app.use("/posts", postsRouter);
+
+app.use(errorHandler);
 
 app.listen(PORT, () => {
   console.log("🚀 http://localhost:3000/");

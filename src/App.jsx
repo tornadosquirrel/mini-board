@@ -7,6 +7,7 @@ function App() {
   const [posts, setPosts] = useState([]);
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
+  const [error, setError] = useState("");
 
   async function postpost() {
     const newPost = {
@@ -19,9 +20,10 @@ function App() {
       setPosts(prev => [...prev, data]);
       setTitle("");
       setContent("");
+      setError("");
     }
     catch (error) {
-      setPosts(prev => [...prev, { id: "초에러", title: error.name, content: error.message }]);
+      setError(error.message);
     }
   }
 
@@ -85,6 +87,8 @@ function App() {
         />
       ))}
 
+      {error && <p>{error}</p>}
+
       <input
         type="text"
         name="title"
@@ -103,6 +107,7 @@ function App() {
       </textarea>
 
       <button onClick={postpost}>게시글 추가</button>
+
     </main>
   );
 }
