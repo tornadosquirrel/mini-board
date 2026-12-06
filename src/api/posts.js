@@ -1,20 +1,11 @@
 const BASE_URL = "http://localhost:3000/posts";
 
-export async function getPosts() {
-  const response = await fetch(BASE_URL);
-  const data = await response.json();
+async function request(url, options) {
+  const response = await fetch(url, options);
 
-  return data;
-}
-
-export async function createPost(newPost) {
-  const response = await fetch(BASE_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(newPost)
-  });
+  if (response.status === 204) {
+    return;
+  }
 
   const data = await response.json();
 
@@ -22,25 +13,36 @@ export async function createPost(newPost) {
     throw new Error(data.error);
   }
 
-  return data;
-}
+  return data
+};
+
+
+export async function getPosts() {
+  return request(BASE_URL);
+};
+
+export async function createPost(newPost) {
+  return request(BASE_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(newPost)
+  });
+};
 
 export async function updatePost(id, edited) {
-  const response = await fetch(`${BASE_URL}/${id}`, {
+  return request(`${BASE_URL}/${id}`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json"
     },
     body: JSON.stringify(edited)
   });
-
-  return response.ok;
-}
+};
 
 export async function removePost(id) {
-  const response = await fetch(`${BASE_URL}/${id}`, {
+  return request(`${BASE_URL}/${id}`, {
     method: "DELETE"
   });
-
-  return response.ok;
-}
+};

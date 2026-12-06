@@ -33,31 +33,41 @@ function App() {
       content: (content.trim() === "" ? prevContent : content)
     };
 
-    const success = await api.updatePost(id, edited);
+    try {
+      await api.updatePost(id, edited);
 
-    if (success) {
       setPosts(prev =>
         prev.map(post =>
           post.id === id ? { id, ...edited } : post
         )
       );
       setTitle("");
-      setContent("")
+      setContent("");
+      setError("");
+    }
+    catch (error) {
+      setError(error.message);
     }
   }
 
   async function deletePost(id) {
-    const success = await api.removePost(id);
-
-    if (success) {
+    try {
+      await api.removePost(id);
       setPosts(prev => prev.filter(post => post.id !== id));
+    }
+    catch (error) {
+      setError(error.message);
     }
   }
 
   async function loadPosts() {
-    const data = await api.getPosts();
-
-    setPosts(data);
+    try {
+      const data = await api.getPosts();
+      setPosts(data);
+    }
+    catch (error) {
+      setError(error.message);
+    }
   }
 
   useEffect(() => {

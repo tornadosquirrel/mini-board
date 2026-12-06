@@ -10,7 +10,6 @@ router.route("/")
   })
 
   .post(async (req, res) => {
-
     const { title, content } = req.body;
 
     const newPost = await Post.create({ title, content });
