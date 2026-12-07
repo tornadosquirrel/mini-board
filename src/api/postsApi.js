@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:3000/posts";
+const BASE_URL = `${import.meta.env.VITE_API_URL}/posts`;
 
 async function request(url, options) {
   const response = await fetch(url, options);
@@ -15,7 +15,6 @@ async function request(url, options) {
 
   return data
 }
-
 
 export async function getPosts() {
   return request(BASE_URL);
