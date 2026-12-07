@@ -1,5 +1,6 @@
 import { Router } from "express";
 import Post from "../models/Post.js";
+import validatePost from "../middleware/validatePost.js";
 
 const router = Router();
 
@@ -9,7 +10,7 @@ router.route("/")
     res.json(data);
   })
 
-  .post(async (req, res) => {
+  .post(validatePost, async (req, res) => {
     const { title, content } = req.body;
 
     const newPost = await Post.create({ title, content });
@@ -30,7 +31,7 @@ router.route("/:id")
 
   })
 
-  .put(async (req, res) => {
+  .put(validatePost, async (req, res) => {
     const { title, content } = req.body;
 
     const upd = await Post.findByIdAndUpdate(

@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import postsRouter from "./routes/posts.js";
+import postsRouter from "./routes/postRouter.js";
 import errorHandler from "./middleware/errorHandler.js"
 import "./db.js";
 

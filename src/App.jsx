@@ -1,6 +1,6 @@
 import "./App.css";
 import { useState, useEffect } from "react";
-import * as api from "./api/posts.js";
+import * as api from "./api/postsApi.js";
 import PostCard from "./components/PostCard.jsx";
 
 function App() {
@@ -54,6 +54,7 @@ function App() {
     try {
       await api.removePost(id);
       setPosts(prev => prev.filter(post => post.id !== id));
+      setError("");
     }
     catch (error) {
       setError(error.message);

@@ -14,7 +14,7 @@ async function request(url, options) {
   }
 
   return data
-};
+}
 
 
 export async function getPosts() {
@@ -29,7 +29,7 @@ export async function createPost(newPost) {
     },
     body: JSON.stringify(newPost)
   });
-};
+}
 
 export async function updatePost(id, edited) {
   return request(`${BASE_URL}/${id}`, {
@@ -39,10 +39,10 @@ export async function updatePost(id, edited) {
     },
     body: JSON.stringify(edited)
   });
-};
+}
 
 export async function removePost(id) {
   return request(`${BASE_URL}/${id}`, {
     method: "DELETE"
   });
-};
+}

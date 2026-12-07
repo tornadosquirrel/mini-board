@@ -3,10 +3,12 @@ import mongoose from "mongoose";
 const postSchema = new mongoose.Schema({
   title: {
     type: String,
-    required: true
+    trim: true,
+    required: [true, "제목을 작성해 주세요."],
   },
   content: {
     type: String,
+    trim: true
   }
 });
 

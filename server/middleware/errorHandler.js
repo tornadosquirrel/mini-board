@@ -1,6 +1,8 @@
 function errorHandler(err, req, res, next) {
+
   if (err.name === "ValidationError") {
-    res.status(400).json({ error: "입력값이 올바르지 않습니다." })
+    const errorMessage = Object.values(err.errors).map(i => i.message).join(" / ")
+    res.status(400).json({ error: errorMessage })
   }
   else if (err.name === "CastError") {
     res.status(400).json({ error: "데이터 형식이 올바르지 않습니다." })
@@ -9,6 +11,6 @@ function errorHandler(err, req, res, next) {
     console.error(err);
     res.status(500).json({ error: "문제가 발생했습니다." });
   }
-};
+}
 
 export default errorHandler;
