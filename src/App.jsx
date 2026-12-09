@@ -10,6 +10,7 @@ function App() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [loadErr, setLoadErr] = useState(false);
 
   async function postpost() {
     const newPost = {
