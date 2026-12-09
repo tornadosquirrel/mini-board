@@ -23,7 +23,6 @@ function App() {
     try {
       if (!title.trim()) {
         setError("제목을 작성해 주세요.");
-        setSubmitting(false);
         return;
       }
       else {
@@ -95,6 +94,7 @@ function App() {
     }
     catch (error) {
       setError(error.message);
+      setLoadErr(true);
     }
     finally {
       setLoading(false);
@@ -111,7 +111,7 @@ function App() {
 
       {loading ? (
         <h2>로딩 중</h2>
-      ) : error === "Failed to fetch" ? (
+      ) : loadErr ? (
         <h2>오류가 발생했습니다.</h2>
       ) : posts.length === 0 ? (
         <h2>아직 게시글이 없습니다.</h2>
